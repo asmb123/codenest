@@ -35,35 +35,6 @@ app.post('/api/check-email', async (req, res) => {
   });
 })
 
-// app.post('/base-folders', async (req, res) => {
-//   try {
-//     const { userId, lang } = req.body;
-//     const buck_name = await randomNameGen(userId);
-//     console.log(buck_name);
-//     await createUserBucket(buck_name);
-//     await copyFolder(
-//       "codenest",
-//       `${lang}/`,
-//       buck_name
-//     );
-
-//     const files: string[] = await listFiles(buck_name);
-//     const readfileurl: string[] = await Promise.all(
-//       files.map(currVal => getReadFileUrl("codenest", currVal))
-//     );
-//     res.status(200).json({
-//       success: true,
-//       data: readfileurl
-//     });
-//   } catch (error) {
-//     console.error("Error in POST: /base-folders", error);
-//     res.status(500).json({
-//       success: false,
-//       error: error
-//     })
-//   }
-// })
-
 app.post("/base-folders", async (req, res) => {
   try {
     const { username, userId, lang } = req.body;
@@ -80,10 +51,7 @@ app.post("/base-folders", async (req, res) => {
       `${lang}/`,
       `${username}/${randName}/`
     );
-
-
-
-
+    
     console.log("codenest folder: ", `codenest/${userId}`);
 
     const files = await listFiles("codenest", `${lang}`);
