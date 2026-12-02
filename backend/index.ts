@@ -38,12 +38,8 @@ app.post('/api/check-email', async (req, res) => {
 app.post("/base-folders", async (req, res) => {
   try {
     const { username, userId, lang } = req.body;
-
     const bucketName = "codenest";
-
     const randName = await randomNameGen(username);
-
-
     await createFolder("codenest", `${username}`);
 
     await copyFolder(
@@ -52,10 +48,7 @@ app.post("/base-folders", async (req, res) => {
       `${username}/${randName}/`
     );
     
-    console.log("codenest folder: ", `codenest/${userId}`);
-
     const files = await listFiles("codenest", `${lang}`);
-
     const readFileUrls = await Promise.all(
       files.map(key =>
         getReadFileUrl(bucketName, key)
