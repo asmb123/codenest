@@ -5,6 +5,7 @@ export const randomNameGen = async (userId: string): Promise<string> => {
     const name = uniqueNamesGenerator({
         dictionaries: [adjectives, animals],
         length: 2,
+        separator: "-"
     });
 
     const result = await pool.query(

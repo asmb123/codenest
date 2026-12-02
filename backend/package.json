@@ -5,7 +5,7 @@
   "private": true,
   "scripts": {
     "dev": "bun --hot index.ts",
-    "db-migrate": "bunx run dbmate up"
+    "db-migrate": "bunx dbmate up && bun x auth@latest migrate"
   },
   "peerDependencies": {
     "typescript": "^5"
@@ -21,7 +21,8 @@
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
     "pg": "^8.23.0",
-    "resend": "^6.28.1"
+    "resend": "^6.28.1",
+    "unique-names-generator": "^4.7.1"
   },
   "devDependencies": {
     "@types/better-sqlite3": "^7.6.13",
