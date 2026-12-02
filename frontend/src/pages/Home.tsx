@@ -1,6 +1,7 @@
 "use client";
 import { Button, Dropdown, Label } from "@heroui/react";
 import { useNavigate } from "react-router";
+import { useEffect } from "react";
 import { authClient } from "../utils/auth-client";
 import { Card } from "@heroui/react";
 import type { Key } from "react";
@@ -9,6 +10,13 @@ export function Home() {
 
     const navigate = useNavigate();
     const { data: session, isPending } = authClient.useSession();
+
+    useEffect(() => {
+        if (!isPending && session?.user && !session.user.name?.trim()) {
+            navigate("/complete-profile", { replace: true });
+        }
+    }, [isPending, navigate, session?.user]);
+
     const handleSelect = async (key: Key) => {
 
         if (isPending) {
@@ -18,6 +26,10 @@ export function Home() {
         if (!session?.user) {
             alert("Please login");
             navigate("/");
+            return;
+        }
+        if (!session.user.name?.trim()) {
+            navigate("/complete-profile", { replace: true });
             return;
         }
         navigate(`/${session.user.name}/${session.user.id}/${key}`);

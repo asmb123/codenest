@@ -7,6 +7,7 @@ import { Home } from './pages/Home.tsx'
 import { CodeEditor } from './pages/CodeEditor.tsx'
 import { ErrorPage } from './pages/ErrorPage.tsx'
 import { ProtectedRoute } from './components/ProtectedRoute.tsx'
+import { ProfileCompletion } from './pages/ProfileCompletion.tsx'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -15,6 +16,7 @@ createRoot(document.getElementById('root')!).render(
         <Route path='/error' element={<ErrorPage />} />
         <Route path='/' element={<App />} />
         <Route element={<ProtectedRoute />}>
+          <Route path='/complete-profile' element={<ProfileCompletion />} />
           <Route path='/home' element={<Home />} />
           <Route path='/:username/:userId/:lang' element={<CodeEditor />} />
         </Route>

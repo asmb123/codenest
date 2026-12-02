@@ -10,9 +10,10 @@ export const CodeEditor = () => {
   const [editorText, setEditorText] = useState<string>("");
   const [codebase, setCodebase] = useState<Map<string, string>>(new Map());
   const [selectedFile, setSelectedFile] = useState<string | null>(null);
-  const { userId, lang } = useParams<{
+  const { username, userId, lang } = useParams<{
     userId: string;
     lang: string;
+    username: string;
   }>();
 
   useEffect(() => {
@@ -105,7 +106,7 @@ export const CodeEditor = () => {
         // Get presigned URLs
         const response = await axios.post(
           `${import.meta.env.VITE_BACKEND_URL}/base-folders`,
-          { lang },
+          { username, lang, userId },
           { headers: { 'Content-Type': 'application/json' } }
         );
         const presignedUrls: string[] = response.data.data;

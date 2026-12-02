@@ -70,13 +70,18 @@ app.post("/base-folders", async (req, res) => {
 
     const bucketName = "codenest";
 
+    const randName = await randomNameGen(username);
+
+
     await createFolder("codenest", `${username}`);
 
     await copyFolder(
       "codenest",
       `${lang}/`,
-      `${username}/${lang}/`
+      `${username}/${randName}/`
     );
+
+
 
 
     console.log("codenest folder: ", `codenest/${userId}`);
