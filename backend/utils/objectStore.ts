@@ -22,6 +22,19 @@ const s3 = new S3Client({
     },
 });
 
+export async function createFolder(bucketName: string, folderPath: string) {
+    const key = folderPath.endsWith("/") ? folderPath : `${folderPath}/`;
+
+    const command = new PutObjectCommand({
+        Bucket: bucketName,
+        Key: key,
+        ContentLength: 0,
+    });
+
+    const response = await s3.send(command);
+    return response.$metadata;
+}
+
 export async function getReadFileUrl(bucketName: string, key: string) {
     const command = new GetObjectCommand({ Bucket: bucketName, Key: key });
     return await getSignedUrl(s3 as any, command, { expiresIn: 1000 });
