@@ -38,27 +38,39 @@ app.post('/api/check-email', async (req, res) => {
 app.post("/base-folders", async (req, res) => {
   try {
     const { username, userId, lang } = req.body;
+    const existingFiles = await listFiles("codenest", `${username}`);
     const bucketName = "codenest";
-    const randName = await randomNameGen(username);
-    await createFolder("codenest", `${username}`);
 
-    await copyFolder(
-      "codenest",
-      `${lang}/`,
-      `${username}/${randName}/`
-    );
-    
-    const files = await listFiles("codenest", `${lang}`);
-    const readFileUrls = await Promise.all(
-      files.map(key =>
-        getReadFileUrl(bucketName, key)
-      )
-    );
+    if (existingFiles.length) {
+      res.status(202).json({
+        success: true,
+        data: existingFiles
+      })
+    } else {
+      const randName = await randomNameGen(username);
+      await createFolder("codenest", `${username}`);
 
-    res.status(200).json({
-      success: true,
-      data: readFileUrls,
-    });
+      await copyFolder(
+        "codenest",
+        `${lang}/`,
+        `${username}/${randName}/`
+      );
+
+      const files = await listFiles("codenest", `${lang}`);
+      const readFileUrls = await Promise.all(
+        files.map(key =>
+          getReadFileUrl(bucketName, key)
+        )
+      );
+
+      res.status(200).json({
+        success: true,
+        data: readFileUrls,
+      });
+    }
+
+
+
 
   } catch (error) {
     console.error("Error in POST: /base-folders", error);
